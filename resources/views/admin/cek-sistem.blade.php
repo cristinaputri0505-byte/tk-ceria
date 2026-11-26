@@ -30,6 +30,37 @@
         </div>
     @endif
 
+    {{-- ---------- Data contoh ---------- --}}
+    @if ($dataContoh !== null)
+        <h2 class="font-display text-xl font-semibold text-navy pt-4">Data contoh untuk demo</h2>
+        @if (session('kata_sandi_contoh'))
+            <div class="rounded-3xl p-5 border bg-sun-soft border-amber-200" data-tanpa-animasi>
+                <p class="font-extrabold text-navy flex items-center gap-2"><i data-lucide="key-round" class="w-5 h-5"></i> Kata sandi semua akun contoh: <code class="bg-white px-2 py-0.5 rounded-lg select-all">{{ session('kata_sandi_contoh') }}</code></p>
+                <p class="text-sm mt-1 text-slate-600">Catat sekarang, kata sandi ini hanya ditampilkan sekali. Contoh akun guru: <b>{{ \App\Support\DataContoh::PENANDA }}</b>. Akun orang tua berakhiran <b>{{ '@' . \App\Support\DataContoh::DOMAIN_ORTU }}</b> (lihat menu Pengguna). Admin juga bisa memakai tombol <b>Masuk sebagai</b> di menu Pengguna tanpa kata sandi.</p>
+            </div>
+        @endif
+        @if ($dataContoh)
+            <div class="rounded-3xl p-5 border bg-emerald-50 border-slate-100 text-emerald-700">
+                <p class="font-extrabold flex items-center gap-2"><i data-lucide="circle-check" class="w-5 h-5"></i> Data contoh sudah terisi.</p>
+                <p class="text-sm mt-1 text-slate-600">Kelas A1 Mawar, A2 Melati, B1 Anggrek, B2 Kenanga beserta guru, siswa, orang tua, absensi, rapor, SPP, dan chat sudah tersedia untuk demo.</p>
+            </div>
+        @else
+            <div class="rounded-3xl p-5 border bg-white border-slate-100">
+                <p class="font-extrabold text-navy flex items-center gap-2"><i data-lucide="sparkles" class="w-5 h-5 text-sky"></i> Isi website dengan data contoh yang terlihat nyata</p>
+                <p class="text-sm mt-1 text-slate-600">Menambahkan 5 guru, 4 kelas, 48 siswa beserta akun orang tuanya, absensi 30 hari sekolah, nilai perkembangan, kehadiran guru, hasil Ruang Belajar, tagihan SPP, pengumuman, pendaftaran, pesan, dan chat. Cocok untuk presentasi dan screenshot skripsi.</p>
+                <ul class="text-xs mt-2 text-slate-500 list-disc pl-5 space-y-0.5">
+                    <li>Hanya <b>menambah</b> data. Data yang sudah ada tidak diubah dan tidak dihapus.</li>
+                    <li>Semua nama dan alamat adalah karangan. Nomor telepon memakai pola 0812-0000-xxxx sehingga tidak menghubungi orang sungguhan.</li>
+                    <li>Hanya bisa diisi sekali.</li>
+                </ul>
+                <form method="POST" action="{{ route('admin.cek-sistem.data-contoh') }}" class="mt-4" onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').textContent='Mengisi data… (±30 detik)'">
+                    @csrf
+                    <button class="bg-sky text-white text-sm font-extrabold px-5 py-2.5 rounded-xl hover:bg-sky-dark">Isi data contoh sekarang</button>
+                </form>
+            </div>
+        @endif
+    @endif
+
     {{-- ---------- Penyimpanan file ---------- --}}
     <h2 class="font-display text-xl font-semibold text-navy pt-4">Penyimpanan foto</h2>
     <div class="rounded-3xl p-5 border {{ $gagal ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-slate-100 text-emerald-700' }}">

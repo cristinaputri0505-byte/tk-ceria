@@ -83,6 +83,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('pengaturan/{tab}', [Admin\PengaturanController::class, 'update'])->name('pengaturan.update');
     Route::get('cek-sistem', [Admin\PengaturanController::class, 'cekSistem'])->name('cek-sistem');
     Route::post('cek-sistem/perbarui-database', [Admin\PengaturanController::class, 'perbaruiDatabase'])->name('cek-sistem.database');
+    Route::post('cek-sistem/data-contoh', [Admin\PengaturanController::class, 'isiDataContoh'])->middleware('throttle:3,1')->name('cek-sistem.data-contoh');
     Route::redirect('cek-penyimpanan', 'cek-sistem');
 });
 

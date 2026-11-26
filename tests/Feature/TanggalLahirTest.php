@@ -22,17 +22,16 @@ class TanggalLahirTest extends TestCase
     public function test_formulir_pendaftaran_memakai_pilihan_tanggal_bulan_tahun(): void
     {
         $this->travelTo('2026-11-09 10:00:00');
+        // Kalender biasa yang terbuka di bulan ini (sama dengan kalender sekarang)
         $this->get(route('pendaftaran.create'))->assertOk()
-            ->assertSee('name="tanggal_lahir_hari"', false)->assertSee('name="tanggal_lahir_bulan"', false)->assertSee('name="tanggal_lahir_tahun"', false)
-            ->assertSee('<option value="2024"', false)->assertSee('<option value="2018"', false)
-            ->assertDontSee('<option value="2025"', false)->assertSee('Agustus');
+            ->assertSee('name="tanggal_lahir" type="date"', false)->assertSee('max=2026-11-09', false);
+        $this->post(route('pendaftaran.store'), array_merge($this->data(null, null, null), ['tanggal_lahir' => '2021-08-17']))->assertSessionHasNoErrors();
 
         $this->post(route('pendaftaran.store'), $this->data(17, 8, 2021))->assertSessionHasNoErrors();
         $this->assertSame('2021-08-17', Pendaftaran::latest('id')->first()->tanggal_lahir->toDateString());
 
         $this->post(route('pendaftaran.store'), $this->data(9, 10, 2026))->assertSessionHasErrors('tanggal_lahir');   // terlalu muda
         $this->post(route('pendaftaran.store'), $this->data(31, 2, 2021))->assertSessionHasErrors('tanggal_lahir');   // tidak ada di kalender
-        $this->post(route('pendaftaran.store'), $this->data(null, 5, 2021))->assertSessionHasErrors('tanggal_lahir'); // belum lengkap
         $this->post(route('pendaftaran.store'), $this->data(1, 1, 2015))->assertSessionHasErrors('tanggal_lahir');    // terlalu tua
     }
 
@@ -44,7 +43,7 @@ class TanggalLahirTest extends TestCase
         $siswa->update(['tanggal_lahir' => '2021-03-05']);
 
         $this->actingAs($admin)->get(route('admin.siswa.edit', $siswa))->assertOk()
-            ->assertSee('<option value="5" selected', false)->assertSee('<option value="3" selected', false)->assertSee('<option value="2021" selected', false);
+            ->assertSee('value="2021-03-05"', false)->assertSee('max=' . today()->toDateString(), false);
 
         $data = ['nis' => $siswa->nis, 'nama' => $siswa->nama, 'jenis_kelamin' => $siswa->jenis_kelamin,
             'tanggal_lahir_hari' => 12, 'tanggal_lahir_bulan' => 6, 'tanggal_lahir_tahun' => 2020];

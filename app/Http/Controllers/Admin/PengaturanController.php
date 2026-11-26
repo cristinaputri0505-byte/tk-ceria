@@ -71,7 +71,8 @@ class PengaturanController extends Controller
     {
         return view('admin.cek-sistem', [
             'hasil' => CekPenyimpanan::jalankan(),
-            'tertunda' => rescue(fn () => Basisdata::migrasiTertunda(), ['(tidak bisa membaca daftar migrasi)'], false),
+            'tertunda' => $tertunda = rescue(fn () => Basisdata::migrasiTertunda(), ['(tidak bisa membaca daftar migrasi)'], false),
+            'dataContoh' => empty($tertunda) ? rescue(fn () => \App\Support\DataContoh::sudahDiisi(), null, false) : null,
         ]);
     }
 
@@ -83,5 +84,25 @@ class PengaturanController extends Controller
 
         return redirect()->route('admin.cek-sistem')
             ->with($berhasil ? 'success' : 'error', $berhasil ? 'Database berhasil diperbarui.' : 'Database gagal diperbarui: ' . mb_substr($keluaran, 0, 300));
+    }
+
+    /** Menambahkan data contoh (guru, kelas, siswa, orang tua, absensi, dst.) untuk demo. Data lama tidak diubah. */
+    public function isiDataContoh(\Illuminate\Http\Request $request)
+    {
+        if (Basisdata::migrasiTertunda()) {
+            return redirect()->route('admin.cek-sistem')->with('error', 'Perbarui database dulu, baru isi data contoh.');
+        }
+        try {
+            [$berhasil, $pesan, $kataSandi] = \App\Support\DataContoh::isi($request->user());
+        } catch (\Throwable $e) {
+            Log::error('Isi data contoh gagal', ['alasan' => mb_substr($e->getMessage(), 0, 500)]);
+
+            return redirect()->route('admin.cek-sistem')->with('error', 'Data contoh gagal ditambahkan, tidak ada data yang berubah. ' . mb_substr($e->getMessage(), 0, 200));
+        }
+        Log::info('Admin mengisi data contoh', ['berhasil' => $berhasil]);
+
+        return redirect()->route('admin.cek-sistem')
+            ->with($berhasil ? 'success' : 'error', $pesan)
+            ->with('kata_sandi_contoh', $kataSandi);
     }
 }

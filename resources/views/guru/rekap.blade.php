@@ -89,7 +89,7 @@
 
 {{-- Tabel rekap --}}
 <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden print:shadow-none">
-<div class="overflow-x-auto">
+<div class="relative overflow-x-auto">
 <table class="w-full text-sm">
     <thead>
         <tr class="text-left text-navy">
