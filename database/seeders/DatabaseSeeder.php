@@ -90,6 +90,7 @@ class DatabaseSeeder extends Seeder
 
         // ---- Konten halaman visitor ----
         $programs = [
+            ['Kelompok Bermain', 'Usia 3–4 tahun', 'Layanan program awal bagi anak usia 3–4 tahun melalui kegiatan bermain dan eksplorasi.', 'baby', 'sky'],
             ['Kelompok A', 'Usia 4–5 tahun', 'Fokus pada kemandirian dan sosialisasi.', 'school', 'rose'],
             ['Kelompok B', 'Usia 5–6 tahun', 'Meningkatkan kreativitas dan kemampuan berpikir.', 'star', 'amber'],
             ['Program Plus', 'Seni, Bahasa, Agama', 'Mengembangkan bakat dan minat anak.', 'palette', 'violet'],
