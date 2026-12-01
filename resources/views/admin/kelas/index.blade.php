@@ -7,7 +7,7 @@
     @forelse ($kelas as $k)
         <li class="bg-white rounded-3xl border border-slate-100 p-5">
             <div class="flex items-start justify-between">
-                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full {{ $k->kelompok === 'A' ? 'bg-rose-100 text-rose-600' : 'bg-amber-100 text-amber-700' }}">Kelompok {{ $k->kelompok }}</span>
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full {{ $k->kelompok === 'A' ? 'bg-rose-100 text-rose-600' : ($k->kelompok === 'KB' ? 'bg-sky-100 text-sky-700' : 'bg-amber-100 text-amber-700') }}">{{ $k->kelompok_label }}</span>
                 <div class="-mt-1 -mr-1">
                     @include('partials.edit-link', ['href' => route('admin.kelas.edit', $k)])
                     @include('partials.hapus', ['action' => route('admin.kelas.destroy', $k)])

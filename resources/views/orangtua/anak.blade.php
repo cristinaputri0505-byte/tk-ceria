@@ -86,7 +86,7 @@
     <div class="bg-white rounded-3xl border border-slate-100 p-6">
         <h3 class="font-display text-lg font-semibold text-navy flex items-center gap-2"><i data-lucide="school" class="w-5 h-5 text-sky"></i> Sekolah</h3>
         <dl class="mt-4 space-y-3 text-sm">
-            <div><dt class="text-xs text-slate-500">Kelas</dt><dd class="font-bold text-navy">{{ $siswa->kelas->nama ?? '—' }} {{ $siswa->kelas ? '(Kelompok '.$siswa->kelas->kelompok.')' : '' }}</dd></div>
+            <div><dt class="text-xs text-slate-500">Kelas</dt><dd class="font-bold text-navy">{{ $siswa->kelas->nama ?? '—' }} {{ $siswa->kelas ? '('.$siswa->kelas->kelompok_label.')' : '' }}</dd></div>
             <div><dt class="text-xs text-slate-500">Wali kelas</dt><dd class="font-bold text-navy">{{ $siswa->kelas?->wali?->name ?? '—' }}</dd>
                 @if ($siswa->kelas?->wali?->telepon)<dd><a href="https://wa.me/{{ preg_replace('/^0/', '62', preg_replace('/\D/', '', $siswa->kelas->wali->telepon)) }}" target="_blank" class="text-xs font-bold text-leaf">Chat WhatsApp wali kelas</a></dd>@endif
             </div>

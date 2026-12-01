@@ -60,7 +60,7 @@ class KelasController extends Controller
     {
         return $request->validate([
             'nama' => 'required|string|max:50',
-            'kelompok' => 'required|in:A,B',
+            'kelompok' => 'required|in:A,B,KB',
             'tahun_ajaran' => 'required|string|max:20',
             'wali_guru_id' => ['nullable', Rule::exists('users', 'id')->where('role', User::GURU)],
         ]);

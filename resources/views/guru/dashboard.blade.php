@@ -71,7 +71,7 @@
         <div class="relative sm:pr-40">
             <p class="text-sm font-extrabold text-navy">Kelas Anda</p>
             <h2 class="font-display text-4xl sm:text-5xl font-extrabold text-navy leading-none mt-1">{{ $k->nama }}</h2>
-            <p class="font-bold text-navy mt-2">Kelompok {{ $k->kelompok }} · {{ $k->siswa_count }} siswa · {{ $k->tahun_ajaran }}</p>
+            <p class="font-bold text-navy mt-2">{{ $k->kelompok_label }} · {{ $k->siswa_count }} siswa · {{ $k->tahun_ajaran }}</p>
             <div class="flex flex-wrap gap-3 mt-5">
                 <a href="{{ route('guru.absensi.index', ['kelas_id' => $k->id]) }}" class="inline-flex items-center gap-2 bg-sun text-navy text-sm font-extrabold px-4 py-2.5 rounded-xl">
                     <i data-lucide="calendar-check" class="w-4 h-4"></i> {{ $tercatat ? 'Ubah absensi hari ini' : 'Isi absensi hari ini' }}
