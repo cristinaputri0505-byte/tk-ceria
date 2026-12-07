@@ -76,6 +76,6 @@ class AbsensiController extends Controller
 
     private function bolehKelola(Request $request, Kelas $kelas): bool
     {
-        return $request->user()->role === 'admin' || (int) $kelas->wali_guru_id === $request->user()->id;
+        return $request->user()->role === 'admin' || $kelas->dikelolaOleh($request->user());
     }
 }

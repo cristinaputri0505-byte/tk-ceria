@@ -148,7 +148,7 @@ class ElearningController extends Controller
         $u = $request->user();
         $s = $hasil->siswa;
         $boleh = $u->role === User::ADMIN
-            || ($u->role === User::GURU && (int) optional($s->kelas)->wali_guru_id === $u->id)
+            || ($u->role === User::GURU && (bool) $s->kelas?->dikelolaOleh($u))
             || (int) $s->orang_tua_id === $u->id;
         abort_unless($boleh && $hasil->gambar, $boleh ? 404 : 403);
 

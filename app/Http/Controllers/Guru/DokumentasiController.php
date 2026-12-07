@@ -54,7 +54,7 @@ class DokumentasiController extends Controller
 
     public function destroy(Request $request, Dokumentasi $dokumentasi)
     {
-        abort_unless($request->user()->role === 'admin' || (int) $dokumentasi->kelas->wali_guru_id === $request->user()->id, 403);
+        abort_unless($request->user()->role === 'admin' || $dokumentasi->kelas->dikelolaOleh($request->user()), 403);
         Unggah::hapus($dokumentasi->gambar, 'local');
         $dokumentasi->delete();
         return back()->with('success', 'Foto dihapus.');

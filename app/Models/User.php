@@ -32,7 +32,8 @@ class User extends Authenticatable
 
     public function kelasDiampu()
     {
-        return $this->hasMany(Kelas::class, 'wali_guru_id');
+        // Kelas yang diampu sebagai wali kelas maupun guru pendamping.
+        return $this->belongsToMany(Kelas::class, 'kelas_guru', 'user_id', 'kelas_id')->withPivot('peran');
     }
 
     public function dashboardRoute(): string

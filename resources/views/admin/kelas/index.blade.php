@@ -16,6 +16,7 @@
             <h2 class="font-display text-xl font-semibold text-navy mt-2">{{ $k->nama }}</h2>
             <p class="text-sm text-slate-500">Tahun ajaran {{ $k->tahun_ajaran }}</p>
             <p class="text-sm mt-3"><span class="text-slate-500">Wali kelas:</span> <span class="font-bold text-navy">{{ $k->wali->name ?? 'Belum ditentukan' }}</span></p>
+            @if ($k->pendamping->isNotEmpty())<p class="text-sm mt-1"><span class="text-slate-500">Pendamping:</span> <span class="font-bold text-navy">{{ $k->pendamping->pluck('name')->join(', ') }}</span></p>@endif
             <a href="{{ route('admin.siswa.index', ['kelas_id' => $k->id]) }}" class="inline-block text-sm font-bold text-sky mt-3">{{ $k->siswa_count }} siswa</a>
         </li>
     @empty

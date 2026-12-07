@@ -26,7 +26,7 @@ class FileController extends Controller
     {
         $u = $request->user();
         $boleh = $u->role === User::ADMIN
-            || ($u->role === User::GURU && (int) optional($siswa->kelas)->wali_guru_id === $u->id)
+            || ($u->role === User::GURU && (bool) $siswa->kelas?->dikelolaOleh($u))
             || (int) $siswa->orang_tua_id === $u->id;
         abort_unless($boleh, 403);
 

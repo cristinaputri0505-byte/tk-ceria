@@ -30,7 +30,7 @@ class Dokumentasi extends Model
     public function bolehDilihat(User $u): bool
     {
         if ($u->role === User::ADMIN) return true;
-        if ($u->role === User::GURU) return (int) optional($this->kelas)->wali_guru_id === $u->id;
+        if ($u->role === User::GURU) return (bool) $this->kelas?->dikelolaOleh($u);
 
         return $u->anak()
             ->where('kelas_id', $this->kelas_id)

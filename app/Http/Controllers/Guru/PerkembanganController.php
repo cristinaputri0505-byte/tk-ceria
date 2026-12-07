@@ -65,6 +65,6 @@ class PerkembanganController extends Controller
     private function authorizeSiswa(Request $request, Siswa $siswa): void
     {
         if ($request->user()->role === 'admin') return;
-        abort_unless($siswa->kelas && (int) $siswa->kelas->wali_guru_id === $request->user()->id, 403);
+        abort_unless($siswa->kelas && $siswa->kelas->dikelolaOleh($request->user()), 403);
     }
 }

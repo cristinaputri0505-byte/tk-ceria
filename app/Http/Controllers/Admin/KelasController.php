@@ -8,13 +8,14 @@ use App\Models\Kelas;
 use App\Models\User;
 use App\Models\Dokumentasi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
 
 class KelasController extends Controller
 {
     public function index()
     {
-        return view('admin.kelas.index', ['kelas' => Kelas::with('wali')->withCount('siswa')->orderBy('nama')->get()]);
+        return view('admin.kelas.index', ['kelas' => Kelas::with(['wali', 'pendamping'])->withCount('siswa')->orderBy('nama')->get()]);
     }
 
     public function create()
@@ -24,7 +25,9 @@ class KelasController extends Controller
 
     public function store(Request $request)
     {
-        Kelas::create($this->validated($request));
+        $data = $this->validated($request);
+        $kelas = Kelas::create(Arr::except($data, 'pendamping'));
+        $kelas->setPendamping($data['pendamping'] ?? []);
         return redirect()->route('admin.kelas.index')->with('success', 'Kelas ditambahkan.');
     }
 
@@ -35,7 +38,9 @@ class KelasController extends Controller
 
     public function update(Request $request, Kelas $kelas)
     {
-        $kelas->update($this->validated($request));
+        $data = $this->validated($request);
+        $kelas->update(Arr::except($data, 'pendamping'));
+        $kelas->setPendamping($data['pendamping'] ?? []);
         return redirect()->route('admin.kelas.index')->with('success', 'Kelas diperbarui.');
     }
 
@@ -63,6 +68,8 @@ class KelasController extends Controller
             'kelompok' => 'required|in:A,B,KB',
             'tahun_ajaran' => 'required|string|max:20',
             'wali_guru_id' => ['nullable', Rule::exists('users', 'id')->where('role', User::GURU)],
+            'pendamping' => 'nullable|array',
+            'pendamping.*' => [Rule::exists('users', 'id')->where('role', User::GURU)],
         ]);
     }
 }
