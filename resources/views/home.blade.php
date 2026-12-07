@@ -3,6 +3,9 @@
 @section('content')
 @php
     $hero = \App\Support\Pengaturan::url('hero_gambar', 'images/hero.jpg');
+    // Slideshow momen sekolah di banner: foto-foto dari public/images/momen (momen-1.png, momen-2.png, dst.).
+    $slides = collect(glob(public_path('images/momen/momen-*.{png,jpg,jpeg,webp}'), GLOB_BRACE))
+        ->sort(SORT_NATURAL)->map(fn ($f) => ['url' => asset('images/momen/'.basename($f)), 'judul' => null])->values()->all();
     $gedung = \App\Support\Pengaturan::url('tentang_gambar', 'images/gedung.jpg');
     $gambarDaftar = \App\Support\Pengaturan::url('daftar_gambar');
     $gambarKutipan = \App\Support\Pengaturan::url('kutipan_gambar');
@@ -46,7 +49,9 @@
             </svg>
             <figure class="bg-white border-[2.5px] border-navy rounded-3xl p-3 pb-4 shadow-[6px_6px_0_#2b2140] -rotate-2">
                 <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-langit-soft">
-                    @if ($hero)
+                    @if (count($slides) >= 2)
+                        @include('partials.hero-momen', ['slides' => $slides])
+                    @elseif ($hero)
                         <img src="{{ $hero }}" alt="Anak-anak {{ $site['nama_sekolah'] }}" class="absolute inset-0 w-full h-full object-cover">
                     @else
                         {{-- Ilustrasi pengganti (bergerak): unggah foto di Pengaturan Halaman untuk menggantinya --}}
