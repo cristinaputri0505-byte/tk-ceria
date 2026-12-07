@@ -25,13 +25,14 @@ class Pengaturan
     ];
 
     /** Field banner untuk halaman dalam (Tentang, Program, dst). */
-    protected static function banner(string $p, string $judul, string $sub): array
+    protected static function banner(string $p, string $judul, string $sub, string $posisi = 'tengah'): array
     {
         return [
             ['group' => 'Banner halaman'],
             "{$p}_banner_judul" => ['Judul banner', 'text', $judul],
             "{$p}_banner_sub" => ['Subjudul banner', 'text', $sub],
             "{$p}_banner_gambar" => ['Gambar latar banner', 'image', null, 'Foto lebar, disarankan 1600×500 piksel. Kosong = latar warna bawaan.'],
+            "{$p}_banner_posisi" => ['Bagian foto yang ditampilkan', 'pilihan', $posisi, 'Banner hanya menampilkan sebagian foto. Pilih "Atas" bila wajah orang terpotong, atau "Bawah" bila bagian bawah foto yang penting.', ['atas' => 'Atas (wajah di bagian atas foto)', 'tengah' => 'Tengah', 'bawah' => 'Bawah']],
         ];
     }
 
@@ -118,7 +119,7 @@ class Pengaturan
             ], ['Foto galeri' => 'admin.galeri.index']],
 
             'guru' => ['Guru & Staff', 'users', [
-                ...static::banner('guru', 'Guru & Staff', 'Pendidik yang sabar, peduli, dan profesional'),
+                ...static::banner('guru', 'Guru & Staff', 'Pendidik yang sabar, peduli, dan profesional', 'atas'),
             ], ['Data guru & staff' => 'admin.staff.index']],
 
             'berita' => ['Berita', 'newspaper', [

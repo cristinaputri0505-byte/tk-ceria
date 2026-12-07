@@ -3,10 +3,11 @@
     $bgUrl = \App\Support\Pengaturan::url($p.'_banner_gambar');
     $judulBanner = $site[$p.'_banner_judul'] ?? $crumb;
     $subBanner = $site[$p.'_banner_sub'] ?? '';
+    $posisiFoto = ['atas' => 'center 15%', 'bawah' => 'center 85%'][$site[$p.'_banner_posisi'] ?? 'tengah'] ?? 'center';
 @endphp
 <section class="relative overflow-hidden {{ $bgUrl ? 'bg-navy-deep' : 'bg-sun-soft' }} border-b-[2.5px] border-navy">
     @if ($bgUrl)
-        <img src="{{ $bgUrl }}" alt="" class="absolute inset-0 w-full h-full object-cover">
+        <img src="{{ $bgUrl }}" alt="" class="absolute inset-0 w-full h-full object-cover" style="object-position: {{ $posisiFoto }}">
         <div class="absolute inset-0 bg-gradient-to-r from-navy-deep/85 via-navy-deep/60 to-navy-deep/20"></div>
     @else
         <svg class="absolute right-10 top-6 w-24 h-24 hidden sm:block" viewBox="0 0 100 100" aria-hidden="true">
