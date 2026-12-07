@@ -8,7 +8,10 @@
     @include('partials.field', ['name' => 'name', 'label' => 'Nama lengkap', 'value' => $pengguna->name])
     @include('partials.field', ['name' => 'email', 'label' => 'Email (dipakai untuk masuk)', 'type' => 'email', 'value' => $pengguna->email])
     @include('partials.field', ['name' => 'telepon', 'label' => 'Nomor HP', 'type' => 'tel', 'value' => $pengguna->telepon, 'required' => false])
-    @include('partials.field', ['name' => 'jabatan', 'label' => 'Jabatan (untuk guru)', 'value' => $pengguna->jabatan, 'required' => false, 'hint' => 'Tampil di halaman Guru & Staff.'])
+    @include('partials.field', ['name' => 'jabatan', 'label' => 'Jabatan (untuk guru & kepala sekolah)', 'value' => $pengguna->jabatan, 'required' => false, 'attrs' => 'list="daftar-jabatan" autocomplete="off"', 'hint' => 'Pilih dari daftar (klik kolom, atau hapus isinya untuk melihat semua pilihan) atau ketik sendiri. Tampil di halaman Guru & Staff.'])
+    <datalist id="daftar-jabatan">
+        @foreach (['Kepala Sekolah', 'Guru Kelas Kelompok A', 'Guru Kelas Kelompok B1', 'Guru Kelas Kelompok B2', 'Guru Kelompok A', 'Guru Kelompok B1', 'Guru Kelompok B2', 'Guru Kelompok Bermain', 'Tenaga Administrasi'] as $j)<option value="{{ $j }}"></option>@endforeach
+    </datalist>
     @include('partials.field', ['name' => 'password', 'label' => $pengguna->exists ? 'Kata sandi baru' : 'Kata sandi', 'type' => 'password', 'required' => ! $pengguna->exists,
         'hint' => $pengguna->exists ? 'Kosongkan jika tidak ingin mengganti. Minimal 8 karakter.' : 'Minimal 8 karakter.'])
     @include('partials.file', ['name' => 'foto', 'label' => 'Foto profil', 'current' => $pengguna->foto, 'class' => 'sm:col-span-2'])
