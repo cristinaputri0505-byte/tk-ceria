@@ -3,9 +3,16 @@
 @section('content')
 @php
     $hero = \App\Support\Pengaturan::url('hero_gambar', 'images/hero.jpg');
-    // Slideshow momen sekolah di banner: foto-foto dari public/images/momen (momen-1.png, momen-2.png, dst.).
-    $slides = collect(glob(public_path('images/momen/momen-*.{png,jpg,jpeg,webp}'), GLOB_BRACE))
-        ->sort(SORT_NATURAL)->map(fn ($f) => ['url' => asset('images/momen/'.basename($f)), 'judul' => null])->values()->all();
+    // Slideshow momen sekolah di banner: foto yang diunggah admin (Pengaturan > Home > Foto momen sekolah, termasuk
+    // "Foto banner"); bila belum ada yang diunggah, dipakai foto bawaan di public/images/momen.
+    $slides = collect(['hero_gambar', 'hero_momen_1', 'hero_momen_2', 'hero_momen_3', 'hero_momen_4', 'hero_momen_5', 'hero_momen_6', 'hero_momen_7', 'hero_momen_8'])
+        ->map(fn ($k) => \App\Support\Pengaturan::url($k))->filter()
+        ->map(fn ($u) => ['url' => $u, 'judul' => null])->values()->all();
+    if (empty($slides)) {
+        $slides = collect(glob(public_path('images/momen/momen-*.{png,jpg,jpeg,webp}'), GLOB_BRACE))
+            ->sort(SORT_NATURAL)->map(fn ($f) => ['url' => asset('images/momen/'.basename($f)), 'judul' => null])->values()->all();
+    }
+    if (count($slides) === 1) $hero = $slides[0]['url'];
     $gedung = \App\Support\Pengaturan::url('tentang_gambar', 'images/gedung.jpg');
     $gambarDaftar = \App\Support\Pengaturan::url('daftar_gambar');
     $gambarKutipan = \App\Support\Pengaturan::url('kutipan_gambar');
