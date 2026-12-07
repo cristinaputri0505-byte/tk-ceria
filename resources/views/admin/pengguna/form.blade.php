@@ -15,6 +15,7 @@
     @include('partials.field', ['name' => 'password', 'label' => $pengguna->exists ? 'Kata sandi baru' : 'Kata sandi', 'type' => 'password', 'required' => ! $pengguna->exists,
         'hint' => $pengguna->exists ? 'Kosongkan jika tidak ingin mengganti. Minimal 8 karakter.' : 'Minimal 8 karakter.'])
     @include('partials.file', ['name' => 'foto', 'label' => 'Foto profil', 'current' => $pengguna->foto, 'class' => 'sm:col-span-2'])
+    @if ($pengguna->foto)<label class="sm:col-span-2 -mt-3 flex items-center gap-2 text-sm text-rose-600 font-bold"><input type="checkbox" name="hapus_foto" value="1" class="accent-rose-500"> Hapus foto profil (diganti inisial nama)</label>@endif
     <div class="sm:col-span-2">@include('partials.form-actions', ['back' => route('admin.pengguna.index', ['role' => $pengguna->role])])</div>
 </form>
 @endsection

@@ -82,6 +82,9 @@ class PenggunaController extends Controller
         if ($request->hasFile('foto')) {
             $data['foto'] = Unggah::simpan($request->file('foto'), 'pengguna', 'public', 'foto');
             Unggah::hapus($user?->foto, 'public');
+        } elseif ($user && $user->foto && $request->boolean('hapus_foto')) {
+            Unggah::hapus($user->foto, 'public');
+            $data['foto'] = null;
         }
 
         return $data;
